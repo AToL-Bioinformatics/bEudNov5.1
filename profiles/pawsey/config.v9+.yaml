@@ -42,13 +42,14 @@ set-resources:
     partitionFlag: "--partition=highmem"
   pipeline_result_uploader:
     partitionFlag: "--partition=copy"
+  post_assembly_package_to_transfer_server:
+    partitionFlag: "--partition=copy"
   stage_s3_bucket:
     partitionFlag: "--partition=copy"
   submit_assembly_to_ena:
     runtime: "1h"
   transfer_raw_reads:
     partitionFlag: "--partition=copy"
-    runtime: "1d"
 singularity-args: -B ${PWD},${TMPDIR},/scratch
   -H $(mktemp -d)
   --pwd ${PWD}
